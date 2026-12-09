@@ -552,15 +552,15 @@ export function furnish({ layer }) {
   hot('coffee', -22.5, 0, 12.5, 8, 3, 8);
 
   // ---------- Covered walks: west door ↔ garage ↔ coffee bar ----------
-  // A slim black-post colonnade with flat slab roofs (garage-roof
-  // build: dark top, wood-panel soffit) over travertine decks, so
-  // the west door, the garage and the coffee bar stay dry in the
-  // default thunderstorm. The roofs register in the weather's
-  // shelter map by themselves; warm strips glow under each arm.
+  // A slim black-post colonnade with glass canopies in black
+  // frames over travertine decks, so the west door, the garage
+  // and the coffee bar stay dry in the default thunderstorm
+  // (glass shelters like any roof here); warm strips glow
+  // under each arm.
   const post = (x, z) => { B.box(x, 0, z, 0.12, 2.71, 0.12, L.black); foot(x, z, 0.3, 0.3); };
   const canopy = (x, z, w, d) => {
     B.box(x, 0, z, w, 0.05, d, L.stone);
-    B.box(x, 2.71, z, w, 0.14, d, { top: 'roof', bottom: 'wood_panel', side: 'black_metal' });
+    B.box(x, 2.71, z, w, 0.14, d, { top: 'glass', bottom: 'glass', side: 'black_metal', glass: true });
   };
   const strip = (x, z) => B.box(x, 2.64, z, 0.5, 0.06, 0.2, L.light(0xffdfae, 1.2));
   // Arm 1: west door west to the garage's open front, over the
