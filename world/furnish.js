@@ -113,11 +113,14 @@ export function furnish({ layer }) {
   B.box(-7.5, 0, -9.75, 0.1, 0.45, 0.1, L.chrome);
   foot(-7.5, -9.7, 0.75, 0.8);
   // Bookshelves down the west wall (the notes corner) and north-west.
-  for (const z of [-7.2, -5.4, -3.6, -1.4, 0.4]) {
+  // Three units only, so the corner breathes; a plant fills the
+  // freed stretch by the reading chair.
+  for (const z of [-7.2, -5.4, -3.6]) {
     B.box(-10.62, 0, z, 0.55, 2.5, 1.65, L.books);
     foot(-10.62, z, 0.65, 1.75);
   }
   B.box(-10.3, 0, -11.4, 1.3, 2.5, 0.55, L.books); foot(-10.3, -11.4, 1.4, 0.65);
+  plant(-10.55, -1.3, 1.05);
   // Reading chair + side table facing the shelves.
   B.box(-9.15, 0.18, -2.6, 0.85, 0.5, 0.85, L.velvet);
   B.box(-8.68, 0.18, -2.6, 0.18, 0.85, 0.85, L.velvet);
@@ -136,7 +139,7 @@ export function furnish({ layer }) {
   pendant(-7.5, -6, 'study-pendant');
   bake('study', -7.5, 3.2, -8, 2.2, 11, [0, -1, 0]);
   hot('works', -7.5, 0, -9.5, 4, 2, 3);
-  hot('blog', -9.8, 0, -0.5, 2, 2.5, 4.5);
+  hot('blog', -9.8, 0, -5.2, 2, 2.5, 5.6);
 
   // ---------- Living room (centre): about ----------
   rug(0, -6.6, 5.2, 4.6, 0xd8cfc0);
@@ -163,7 +166,7 @@ export function furnish({ layer }) {
     B.box(x, 0.2, -6.35, 0.95, 0.85, 0.2, L.leather);
     foot(x, -6.85, 1.05, 1.1);
   }
-  // Dining corner north-east, low bookshelf south-west.
+  // Dining corner north-east, plant south-west.
   B.box(2.75, 0.72, -9.9, 1.7, 0.08, 1.1, L.maple);
   for (const [x, z] of [[2.05, -10.3], [3.45, -10.3], [2.05, -9.5], [3.45, -9.5]]) B.box(x, 0, z, 0.09, 0.72, 0.09, L.black);
   foot(2.75, -9.9, 1.85, 1.25);
@@ -171,7 +174,7 @@ export function furnish({ layer }) {
     B.box(2.75, 0.45, z, 0.55, 0.08, 0.5, L.maple);
     foot(2.75, z, 0.65, 0.6);
   }
-  B.box(-3.35, 0, -3.6, 0.55, 1.15, 2.2, L.books); foot(-3.35, -3.6, 0.65, 2.3);
+  plant(-3.35, -3.6, 1.15);
   plant(-3.2, -11.1, 1.25);
   floorLamp(3.35, -4.6, 'living-lamp');
   pendant(0, -6, 'living-pendant');
@@ -425,14 +428,28 @@ export function furnish({ layer }) {
   B.box(-7.5, LOFT.y, -5.15, 7.0, 0.5, 0.04, { tex: 'glass', glass: true });
   for (let z = -11.6; z <= -5.4; z += 1.55) B.box(-4.25, LOFT.y, z, 0.07, 0.95, 0.07, L.black);
   B.box(-4.25, LOFT.y + 0.92, -8.5, 0.09, 0.07, 7.0, L.wood);
-  // Loft furniture (level-1 obstacles): day bed, desk, sofa, shelf.
+  // Loft furniture (level-1 obstacles): bed, desk, sofa, shelf.
   const foot1 = (x, z, w, d) => foot(x, z, w, d, 1);
   B.box(-7.5, LOFT.y, -8.6, 4.8, 0.03, 4.6, L.paint(0xc9d4c5));
   const loftBox = (x, y, z, w, h, d, look) => B.box(x, LOFT.y + y, z, w, h, d, look);
+  // A proper bed, not a camp cot: walnut headboard with velvet
+  // pads, two pillows, a warm-white duvet with the sage throw
+  // folded at the foot, and walnut side tables with lamps.
+  loftBox(-9.3, 0, -11.68, 2.3, 1.25, 0.12, L.walnut);
+  for (const x of [-9.78, -8.82]) loftBox(x, 0.55, -11.6, 0.82, 0.62, 0.07, L.velvet);
   loftBox(-9.3, 0, -10.2, 2.0, 0.42, 2.9, L.wood);
   loftBox(-9.3, 0.42, -10.2, 1.85, 0.26, 2.75, L.linen);
-  loftBox(-9.3, 0.68, -9.5, 1.85, 0.13, 1.6, L.paint(0x9db3a8));
+  for (const x of [-9.76, -8.84]) loftBox(x, 0.68, -11.25, 0.8, 0.17, 0.52, L.paint(0xf4efe4));
+  loftBox(-9.3, 0.66, -9.55, 1.9, 0.15, 1.75, L.paint(0xe9e1cf));
+  loftBox(-9.3, 0.79, -9.0, 1.9, 0.06, 0.45, L.paint(0x9db3a8));
   foot1(-9.3, -10.2, 2.1, 3.0);
+  for (const x of [-10.55, -8.05]) {
+    loftBox(x, 0, -11.3, 0.55, 0.46, 0.42, L.walnut);
+    loftBox(x, 0.46, -11.3, 0.07, 0.3, 0.07, L.black);
+    loftBox(x, 0.76, -11.3, 0.34, 0.16, 0.34, L.light(0xffdfae, 1.2));
+    foot1(x, -11.3, 0.6, 0.5);
+  }
+  loftBox(-10.55, 0.46, -11.05, 0.3, 0.06, 0.22, L.paint(0x2e6f8e));
   loftBox(-6.2, 0.74, -11.35, 2.6, 0.09, 0.95, L.walnut);
   for (const x of [-7.35, -5.05]) loftBox(x, 0, -11.35, 0.1, 0.74, 0.85, L.black);
   loftBox(-6.2, 1.0, -11.6, 1.3, 0.8, 0.06, L.black);
