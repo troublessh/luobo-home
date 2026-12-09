@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Perrin's Home",
+  "url": "https://abraced.com",
+  "logo": "assets/favicon.png",
+  "intro": "Well, come in.",
+  "lang": [
+    "zh",
+    "en"
+  ],
+  "homecraft": true
+}
