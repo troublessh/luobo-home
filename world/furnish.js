@@ -69,6 +69,9 @@ export function furnish({ layer }) {
   // Open glass front doors, swung back against the piers.
   for (const x of [-1.45, 1.45]) batches.wallS.box(x, 0, 2.35, 0.85, 3, 0.08, { tex: 'glass' });
   batches.wallS.box(0, 2.95, 2.1, 2.3, 0.12, 0.18, L.black);
+  // The west door (to the covered walk), leaves swung back the same way.
+  for (const z of [-6.45, -3.55]) batches.wallW.box(-11.65, 0, z, 0.08, 3, 0.85, { tex: 'glass' });
+  batches.wallW.box(-10.9, 2.95, -5, 0.18, 0.12, 2.3, L.black);
 
   // Slim black pillars — the only ones in the glass. Interior
   // partitions (centres x = -3.5 / 4.5) keep just two 0.18 m
@@ -113,14 +116,12 @@ export function furnish({ layer }) {
   B.box(-7.5, 0, -9.75, 0.1, 0.45, 0.1, L.chrome);
   foot(-7.5, -9.7, 0.75, 0.8);
   // Bookshelves down the west wall (the notes corner) and north-west.
-  // Three units only, so the corner breathes; a plant fills the
-  // freed stretch by the reading chair.
-  for (const z of [-7.2, -5.4, -3.6]) {
+  // Three units, spaced out — the middle gap is the west door.
+  for (const z of [-7.2, -3.6, -1.4]) {
     B.box(-10.62, 0, z, 0.55, 2.5, 1.65, L.books);
     foot(-10.62, z, 0.65, 1.75);
   }
   B.box(-10.3, 0, -11.4, 1.3, 2.5, 0.55, L.books); foot(-10.3, -11.4, 1.4, 0.65);
-  plant(-10.55, -1.3, 1.05);
   // Reading chair + side table facing the shelves.
   B.box(-9.15, 0.18, -2.6, 0.85, 0.5, 0.85, L.velvet);
   B.box(-8.68, 0.18, -2.6, 0.18, 0.85, 0.85, L.velvet);
@@ -139,7 +140,7 @@ export function furnish({ layer }) {
   pendant(-7.5, -6, 'study-pendant');
   bake('study', -7.5, 3.2, -8, 2.2, 11, [0, -1, 0]);
   hot('works', -7.5, 0, -9.5, 4, 2, 3);
-  hot('blog', -9.8, 0, -5.2, 2, 2.5, 5.6);
+  hot('blog', -9.8, 0, -4.3, 2, 2.5, 7.6);
 
   // ---------- Living room (centre): about ----------
   rug(0, -6.6, 5.2, 4.6, 0xd8cfc0);
@@ -549,6 +550,37 @@ export function furnish({ layer }) {
   plant(-18.9, 9.2, 1.1); plant(-18.9, 15.8, 1.1);
   bake('coffee', -22.5, 2.7, 12.5, 2.2, 10, [0, -1, 0]);
   hot('coffee', -22.5, 0, 12.5, 8, 3, 8);
+
+  // ---------- Covered walks: west door ↔ garage ↔ coffee bar ----------
+  // A slim black-post colonnade with flat slab roofs (garage-roof
+  // build: dark top, wood-panel soffit) over travertine decks, so
+  // the west door, the garage and the coffee bar stay dry in the
+  // default thunderstorm. The roofs register in the weather's
+  // shelter map by themselves; warm strips glow under each arm.
+  const post = (x, z) => { B.box(x, 0, z, 0.12, 2.71, 0.12, L.black); foot(x, z, 0.3, 0.3); };
+  const canopy = (x, z, w, d) => {
+    B.box(x, 0, z, w, 0.05, d, L.stone);
+    B.box(x, 2.71, z, w, 0.14, d, { top: 'roof', bottom: 'wood_panel', side: 'black_metal' });
+  };
+  const strip = (x, z) => B.box(x, 2.64, z, 0.5, 0.06, 0.2, L.light(0xffdfae, 1.2));
+  // Arm 1: west door west to the garage's open front, over the
+  // existing paver path (z -6..-4).
+  canopy(-14.65, -5, 7.3, 2.6);
+  for (const x of [-11.5, -14.65, -17.9]) for (const z of [-6.1, -3.9]) post(x, z);
+  strip(-14.65, -5);
+  bake('corridor-garage', -14.65, 2.4, -5, 1.6, 8, [0, -1, 0]);
+  // Arm 2: the junction south down the lawn, west of the terrace,
+  // through the hedge-return gap to the coffee path.
+  canopy(-14.4, 3.5, 2.6, 17.4);
+  for (const z of [0.5, 4.5, 8.5, 11.9]) for (const x of [-15.5, -13.3]) post(x, z);
+  strip(-14.4, 0.5); strip(-14.4, 6.5);
+  bake('corridor-west', -14.4, 2.4, 3.5, 1.8, 10, [0, -1, 0]);
+  // Arm 3: west along the coffee path (z 11..13), through the
+  // hedge gap, into the pergola's east edge.
+  canopy(-16.6, 12, 4.6, 2.6);
+  for (const x of [-18.5, -16.6]) for (const z of [10.9, 13.1]) post(x, z);
+  strip(-16.6, 12);
+  bake('corridor-coffee', -16.6, 2.4, 12, 1.4, 8, [0, -1, 0]);
 
   return { batches, obstacles, lights, lighting, hotspots, planes, surfaces };
 }

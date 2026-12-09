@@ -81,6 +81,14 @@ function sideWall(z, y) {
   return 'woodPanel';
 }
 
+// West wall: the same, but a 2 m doorway at z -6..-4 (glass above,
+// like the interior partitions) opens from the study onto the
+// covered walk to the garage and the coffee bar.
+function westWall(z, y) {
+  if (y < 3 && z >= -6 && z < -4) return null; // open west door
+  return sideWall(z, y);
+}
+
 export function buildShell(grid) {
   const H = HOUSE;
   // Walls on the ring just outside the footprint, 6 m high.
@@ -90,7 +98,7 @@ export function buildShell(grid) {
       grid.set(x, y, H.z1, southWall(x, y), 'wallS');
     }
     for (let z = H.z0; z < H.z1; z++) {
-      grid.set(H.x0 - 1, y, z, sideWall(z, y), 'wallW');
+      grid.set(H.x0 - 1, y, z, westWall(z, y), 'wallW');
       grid.set(H.x1, y, z, sideWall(z, y), 'wallE');
     }
   }
@@ -162,6 +170,7 @@ export function buildShell(grid) {
     grid.set(x, 0, 26, 'hedge');
   }
   // Hedge returns behind the villa corners, closing the garden.
-  for (let x = -16; x < -13; x++) grid.set(x, 0, 1, 'hedge');
+  // The west return leaves a gap at x -15..-13 for the covered walk.
+  for (let x = -16; x < -13; x++) { if (x >= -15) continue; grid.set(x, 0, 1, 'hedge'); }
   for (let x = 13; x <= 16; x++) grid.set(x, 0, 1, 'hedge');
 }
