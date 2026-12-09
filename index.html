@@ -8,10 +8,10 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <title>Perrin's Home</title>
-<meta name="description" content="Well, come in.">
+<meta name="description" content="Perrin 的小家：自托管、VPS 和三小只。Self-hosting, a VPS fleet, and three pets.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Perrin's Home">
-<meta property="og:description" content="Well, come in.">
+<meta property="og:description" content="Perrin 的小家：自托管、VPS 和三小只。Self-hosting, a VPS fleet, and three pets.">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
@@ -30,31 +30,92 @@
 <section id="pages">
   <h1 class="plain-title">Perrin's Home</h1>
 
+  <article class="page" data-station="works" data-icon="works">
+    <h2 data-zh="项目">Projects</h2>
+    <p data-zh="书房里这张桌子就是我的工位。下面这些都是自己在跑的东西，大多架在一队 VPS 上，Docker、sing-box、WireGuard 和 restic 是日常工具。">This desk in the study is my workbench. Everything below is something I run myself, mostly on a fleet of VPS machines, with Docker, sing-box, WireGuard and restic as daily tools.</p>
+    <ul class="feats">
+      <li data-icon="mail">
+        <h3>LanQin Email</h3>
+        <p data-zh="自建邮箱服务，跑在 mail.abraced.com，用的是我自己的 fork 和自构建镜像。">My self-hosted email service at mail.abraced.com, running my own fork with custom-built images.</p>
+        <div class="links"><a href="https://mail.abraced.com" target="_blank" rel="noopener" data-zh="打开邮箱">Open mail</a><a href="https://github.com/troublessh/LanQin-Email" target="_blank" rel="noopener">GitHub</a></div>
+      </li>
+      <li data-icon="chat">
+        <h3>OpenClaw · @AbracerBot</h3>
+        <p data-zh="跑在跳板机上的 AI 助手，通过 Telegram 找我聊天、干活。">An AI assistant living on my jump host, reachable over Telegram for chat and chores.</p>
+        <div class="links"><a href="https://t.me/AbracerBot" target="_blank" rel="noopener">Telegram</a></div>
+      </li>
+      <li data-icon="writing">
+        <h3>WZML-X · @zDownIoadBot</h3>
+        <p data-zh="下载机器人：下完自动抽音频，再生成日中双语字幕。">A download bot that extracts audio when a job finishes and generates Japanese–Chinese bilingual subtitles.</p>
+        <div class="links"><a href="https://t.me/zDownIoadBot" target="_blank" rel="noopener">Telegram</a></div>
+      </li>
+      <li data-icon="camera">
+        <h3>AmiBot · @amiino1_bot</h3>
+        <p data-zh="Telegram 双向聊天机器人，还能给表情包图片加字，字体可选。">A two-way Telegram chat bot that also overlays text on meme images, with selectable fonts.</p>
+        <div class="links"><a href="https://t.me/amiino1_bot" target="_blank" rel="noopener">Telegram</a></div>
+      </li>
+      <li data-icon="lab">
+        <h3 data-zh="这一队 VPS">The VPS fleet</h3>
+        <p data-zh="十几台机器用 Komari 盯着，重要数据每晚加密备份。个人主页 abraced.com 就是其中一台在托管。">A dozen-plus machines watched by Komari, with important data backed up encrypted every night. This very homepage, abraced.com, is hosted on one of them.</p>
+        <div class="links"><a href="https://github.com/troublessh" target="_blank" rel="noopener">GitHub</a></div>
+      </li>
+    </ul>
+  </article>
+
+  <article class="page" data-station="blog" data-icon="blog">
+    <h2 data-zh="折腾记录">Notes &amp; repos</h2>
+    <p data-zh="还没有独立博客，折腾的痕迹先都放在 GitHub 上：自建服务的 fork、小工具和这个主页本身。等哪天想写长文了，再把博客搬进来。">No standalone blog yet — the traces of my tinkering live on GitHub for now: forks of self-hosted services, small tools, and this homepage itself. When I feel like writing long-form, the blog will move in here.</p>
+    <ul class="list">
+      <li><a href="https://github.com/troublessh" target="_blank" rel="noopener" data-zh="GitHub · troublessh — 代码和小项目都在这">GitHub · troublessh — code and side projects</a></li>
+      <li><a href="https://github.com/troublessh/LanQin-Email" target="_blank" rel="noopener" data-zh="LanQin-Email — 自建邮箱的 fork">LanQin-Email — the fork behind my mailbox</a></li>
+      <li><a href="https://mail.abraced.com" target="_blank" rel="noopener" data-zh="mail.abraced.com — 自建邮箱入口">mail.abraced.com — my self-hosted mail</a></li>
+      <li><a href="https://abraced.com" target="_blank" rel="noopener" data-zh="abraced.com — 就是你现在站的这个家">abraced.com — the home you are standing in</a></li>
+    </ul>
+  </article>
+
   <article class="page" data-station="about">
     <h2 data-zh="关于我">About me</h2>
     <div class="about">
       <div class="about-text" lang="en">
-        <p>Add your introduction</p>
+        <p>I'm Perrin Zhang, a self-hoster based in Shanghai. I keep a fleet of VPS machines busy with my own email, Telegram bots and this little house, and I would rather run a service myself than rent one.</p>
+        <p>At home there are three small ones: 十一 the tabby-and-white kitten, 和和 the grey colorpoint cat with blue eyes, and 蛋卷 the tricolor curly puppy. They have their own corner by the living-room glass — go say hi.</p>
         <div class="about-foot"><a class="mc-button" href="#contact" data-open="phone">Follow</a><a class="mc-button" href="#mailbox" data-open="mailbox">Mailbox</a></div>
       </div>
       <div class="about-text" lang="zh-CN">
-        <p>填写你的介绍</p>
+        <p>我是 Perrin Zhang，在上海的自托管爱好者。手里一队 VPS 跑着自己的邮箱、Telegram 机器人和这个小家，能自己架的服务就不租别人的。</p>
+        <p>家里还有三小只：狸花白小猫十一、蓝眼睛的灰色重点色和和、三色卷毛小狗蛋卷。客厅玻璃边有它们自己的角落，去打个招呼吧。</p>
         <div class="about-foot"><a class="mc-button" href="#contact" data-open="phone">关注</a><a class="mc-button" href="#mailbox" data-open="mailbox">留言</a></div>
       </div>
     </div>
   </article>
 
-  <article class="page" data-station="blog" data-icon="blog">
-    <h2 data-zh="个人主页">Website</h2>
-    <div class="placeholder-card"><p data-zh="填写你的个人主页链接">Add your website link</p></div>
+  <article class="page" data-station="gym" data-icon="heart">
+    <h2 data-zh="健身房">Gym</h2>
+    <p data-zh="一楼最右边这间改成了健身房：跑步机、卧推凳和哑铃架对着北墙的镜子，垫子上能拉伸，角落里有毛巾和水。练完出门就是泳池，顺序很合理。">The east room downstairs is now a gym: a treadmill, a bench and a dumbbell rack facing the mirror wall, a mat for stretching, and towels and water in the corner. The pool is right outside afterwards, which feels like the correct order.</p>
+    <ul class="feats">
+      <li data-icon="heart">
+        <h3 data-zh="有氧区">Cardio corner</h3>
+        <p data-zh="跑步机和单车靠窗放着，边练边看院子里的三小只巡逻。">The treadmill and bike sit by the glass, with a view of the three small ones patrolling the yard.</p>
+      </li>
+      <li data-icon="heart">
+        <h3 data-zh="力量区">Weights</h3>
+        <p data-zh="卧推凳、杠铃架和一排哑铃，镜子负责纠正姿势，也负责提醒我别偷懒。">A bench, a barbell rack and a row of dumbbells. The mirror checks my form and reminds me not to slack off.</p>
+      </li>
+      <li data-icon="heart">
+        <h3 data-zh="三小只在客厅">The pets, next door</h3>
+        <p data-zh="十一、和和的窝和猫爬架搬到了客厅玻璃边，蛋卷的窝也在那儿。猫在屋里巡逻，狗在露台和草坪上放哨。">十一 and 和和's beds and cat tree moved to the living-room glass, and 蛋卷's bed is there too. The cats patrol indoors; the dog keeps watch over the terrace and lawn.</p>
+      </li>
+    </ul>
   </article>
 
   <article class="page" id="contact" data-station="contact">
     <h2 data-zh="关注">Follow</h2>
-    <p data-zh="填写你的联系方式">Add your contact details</p>
+    <p data-zh="能找到我的地方就这几个，都是真的。">The few places you can actually find me.</p>
     <ul class="contact">
       <li data-app="github"><span>GitHub</span><a href="https://github.com/troublessh" target="_blank" rel="noopener">troublessh</a><p data-zh="代码和小项目">Code and side projects</p></li>
       <li data-app="mail"><span data-zh="邮件">Email</span><a href="mailto:abrace@abraced.com">abrace@abraced.com</a><p data-zh="打个招呼">Say hi</p></li>
+      <li data-app="site"><span data-zh="主页">Home</span><a href="https://abraced.com" target="_blank" rel="noopener">abraced.com</a><p data-zh="就是这个家">This very house</p></li>
+      <li data-app="mail"><span data-zh="自建邮箱">My mail</span><a href="https://mail.abraced.com" target="_blank" rel="noopener">mail.abraced.com</a><p data-zh="LanQin Email，自己架的">LanQin Email, self-hosted</p></li>
     </ul>
   </article>
 
@@ -78,8 +139,8 @@ if (location.protocol === 'file:') {
   const zh = /^zh/i.test(navigator.language), note = document.createElement('aside');
   note.id = 'startupNotice';
   note.innerHTML = zh
-    ? '<h2>请用本地服务器打开</h2><p>直接双击打开时，浏览器不会加载 3D 世界。在这个文件夹里运行 <code>python3 tools/serve.py</code>（Windows 用 <code>python tools/serve.py</code>），它会找一个空闲端口并自动打开页面。地址也会打印在终端里。</p>'
-    : '<h2>Open it through a local server</h2><p>Browsers don’t load the 3D world from a double-clicked file. In this folder, run <code>python3 tools/serve.py</code> (on Windows, <code>python tools/serve.py</code>). It picks a free port and opens the page. The address is also printed in the terminal.</p>';
+    ? '<h2>请用本地服务器打开</h2><p>直接双击打开时，浏览器不会加载 3D 世界。在这个文件夹里运行 <code>python3 -m http.server</code>，然后打开终端里打印的地址。</p>'
+    : '<h2>Open it through a local server</h2><p>Browsers don’t load the 3D world from a double-clicked file. In this folder, run <code>python3 -m http.server</code> and open the address it prints.</p>';
   document.getElementById('pages').before(note);
   document.getElementById('loading')?.remove();
   document.body.classList.add('plain');

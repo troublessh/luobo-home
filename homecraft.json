@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "name": "Perrin's Home",
-  "url": "https://abraced.com",
-  "logo": "assets/favicon.png",
-  "intro": "Well, come in.",
-  "lang": [
-    "zh",
-    "en"
-  ],
-  "homecraft": true
-}
+{"homecraft":true,"intro":"自托管爱好者 Perrin 的玻璃别墅：一队 VPS、几个机器人，还有三小只。","lang":["zh","en"],"logo":"assets/favicon.png","name":"Perrin's Home","url":"https://abraced.com","version":1}

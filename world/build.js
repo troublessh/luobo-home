@@ -1,9 +1,9 @@
-// Build Perrin's Mineshaft Starter Base. The engine calls build()
-// once at boot.
+// Build Perrin's villa. The engine calls build() once at boot.
 import { buildIsland } from '@engine/world/terrain.js';
 import { buildForest, buildTufts } from '@engine/world/landscape.js';
 import { defineHouseBlocks, surfaceAt, buildShell } from './house.js';
 import { furnish } from './furnish.js';
+import { buildMountain } from './mountain.js';
 import { ISLAND, FOREST } from './layout.js';
 
 export function build({ grid, layer, materials, stage }) {
@@ -12,18 +12,23 @@ export function build({ grid, layer, materials, stage }) {
   buildShell(grid);
   const forest = buildForest(grid, layer, FOREST);
   const furn = furnish({ layer });
-  // Flowers and tall grass along the dirt path and around the yard.
+  // The back mountain: ground of its own, outside the block grid,
+  // with its own stairs, route and summit (world/mountain.js).
+  const mountain = buildMountain(layer, materials);
+  stage.scene.add(mountain.group);
+  // Flowers and tall grass along the lawn edges and path, kept off
+  // the terrace, pool deck and spawn axis.
   if (materials) {
-    furn.planes.push(buildTufts(layer, materials, [
-      { x: -3.5, z: 8.5, tile: 'flower_white' },
-      { x: 3.5, z: 9.5, tile: 'flower_red' },
-      { x: -4.5, z: 14.5, tile: 'flower_violet' },
-      { x: 4.5, z: 15.5, tile: 'flower_white' },
-      { x: -6.5, z: 5.5, tile: 'tall_grass' },
-      { x: 9.5, z: 5.5, tile: 'tall_grass' },
-      { x: -12.5, z: 8.5, tile: 'flower_white' },
-      { x: 10.5, z: 12.5, tile: 'tall_grass' },
-    ]));
+    const tufts = [];
+    const spots = [
+      [-14.5, 6.5], [14.5, 6.5], [-14.5, 11.5], [14.5, 11.5],
+      [-14.5, 16.5], [14.5, 16.5], [-7.5, 20.5], [7.5, 20.5],
+      [-8.5, 24.5], [8.5, 24.5], [-3.5, 21.5], [3.5, 21.5],
+      [-13.5, -4.5], [13.5, -4.5], [-13.5, -10.5], [13.5, -10.5],
+    ];
+    const tiles = ['flower_white', 'flower_violet', 'tall_grass', 'flower_red'];
+    spots.forEach(([x, z], i) => tufts.push({ x, z, tile: tiles[i % tiles.length] }));
+    furn.planes.push(buildTufts(layer, materials, tufts));
   }
   return {
     batches: furn.batches, planes: furn.planes,
@@ -32,5 +37,7 @@ export function build({ grid, layer, materials, stage }) {
     bakes: furn.lighting,
     hotspots: furn.hotspots,
     surfaces: furn.surfaces, forest,
+    sites: [mountain],
+    named: { mountain },
   };
 }
