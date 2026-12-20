@@ -710,6 +710,169 @@ export function buildMountain(layer, materials) {
     root.add(buildTufts(layer, materials, tufts, 'mountain-grass'));
   }
 
+
+  // ---------- Christmas dressing (whole mountain) ----------
+  // String lights and garland arches along the switchback trail,
+  // decorated firs on the slopes, snowmen/gifts/candy canes at the
+  // trailhead, landings and summit, and a star beacon on top.
+  // Everything sits off the tread (posts at 1.45 m from the centre
+  // line, trees/snowmen checked clear of the route points), so the
+  // summit route stays walkable exactly as before.
+  {
+    const paint = tint => ({ tex: 'paint', tint });
+    const glow = (tint, e = 1.7) => ({ tex: 'paint', tint, emissive: e });
+    const bulbCols = [0xff4a4a, 0xffc46b, 0x5ad06a, 0x5ab8ff, 0xff7ac2, 0xfff2c4];
+    const bulb = (x, y, z, i, s = .16) => box(x, y, z, s, s * 1.25, s, glow(bulbCols[i % 6]));
+    const snowCap = (x, y, z, w, d, ry = 0) => box(x, y, z, w, .08, d, paint(0xf4f7fa), { ry });
+    const gift = (x, y, z, s, tint) => {
+      box(x, y, z, s, s * .75, s, paint(tint));
+      box(x, y + s * .75, z, s + .05, .07, s * .3, paint(0xf2ead8));
+      box(x, y + s * .75, z, s * .3, .07, s + .05, paint(0xf2ead8));
+      box(x, y + s * .82, z, .18, .12, .18, paint(0xd9a83c));
+      solid(x, z, s, s, y, s * .85);
+    };
+    const candyCane = (x, y, z, flip = 1) => {
+      for (let i = 0; i < 6; i++)
+        box(x, y + i * .26, z, .17, .26, .17, paint(i % 2 ? 0xf4f7fa : 0xc23b4e));
+      box(x + flip * .18, y + 1.56, z, .5, .17, .17, paint(0xc23b4e));
+      box(x + flip * .38, y + 1.3, z, .17, .42, .17, paint(0xf4f7fa));
+      solid(x, z, .3, .3, y, 1.7);
+    };
+    const snowman = (x, y, z, s = 1) => {
+      box(x, y, z, .95 * s, .8 * s, .95 * s, paint(0xf4f7fa));
+      box(x, y + .8 * s, z, .68 * s, .62 * s, .68 * s, paint(0xf8fbfd));
+      box(x, y + 1.42 * s, z, .48 * s, .46 * s, .48 * s, paint(0xffffff));
+      box(x, y + 1.62 * s, z + .32 * s, .12 * s, .12 * s, .34 * s, paint(0xe07a2e));
+      for (const dx of [-.12, .12]) box(x + dx * s, y + 1.78 * s, z + .25 * s, .07, .07, .05, STEEL);
+      box(x, y + 1.88 * s, z, .62 * s, .09, .62 * s, paint(0xc23b4e));
+      box(x, y + 1.97 * s, z, .42 * s, .4 * s, .42 * s, paint(0xc23b4e));
+      box(x, y + 1.32 * s, z, .56 * s, .16, .56 * s, paint(0x357a3c));
+      for (const dx of [-.5, .5]) box(x + dx * s, y + 1.05 * s, z, .55 * s, .08, .08, LOG, { rz: dx > 0 ? -.5 : .5 });
+      solid(x, z, .95 * s, .95 * s, y, 1.9 * s);
+    };
+    const xmasTree = (x, y, z, h) => {
+      box(x, y, z, .5 * h / 3 + .18, .36, .5 * h / 3 + .18, paint(0xa8323a));
+      box(x, y + .3, z, .18, .5 * h / 3, .18, LOG);
+      const tiers = 5;
+      for (let i = 0; i < tiers; i++) {
+        const w = (2.4 - i * .4) * h / 3, ty2 = y + h * (.2 + i * .145);
+        box(x, ty2, z, w, h * .19, w, leaf(i % 2 ? 0x2e6b34 : 0x357a3c));
+        snowCap(x, ty2 + h * .19, z, w * .92, w * .92);
+        for (let j = 0; j < 7; j++) {
+          const a = j / 7 * Math.PI * 2 + i * .8;
+          bulb(x + Math.cos(a) * w * .52, ty2 + h * .05, z + Math.sin(a) * w * .52, i * 7 + j, .14);
+        }
+      }
+      box(x, y + h * .95, z, .34, .34, .34, glow(0xffd76b, 2), { ry: Math.PI / 4 });
+      solid(x, z, .5, .5, y, h * .7);
+    };
+    const garland = (ax, ay, az, bx, by, bz, n, sag = .3) => {
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
+        const y = ay + (by - ay) * t - Math.sin(t * Math.PI) * sag;
+        box(x, y, z, .24, .2, .24, leaf(i % 2 ? 0x2e6b34 : 0x357a3c));
+        if (i % 2 === 0) bulb(x, y - .2, z, i);
+      }
+    };
+    const wreath = (x, y, z, r, px, pz) => {
+      for (let i = 0; i < 10; i++) {
+        const a = i / 10 * Math.PI * 2;
+        box(x + px * Math.cos(a) * r, y + Math.sin(a) * r, z + pz * Math.cos(a) * r, .2, .2, .2, leaf(0x2e6b34));
+        if (i % 2 === 0) bulb(x + px * Math.cos(a) * r, y + Math.sin(a) * r, z + pz * Math.cos(a) * r, i, .13);
+      }
+      box(x, y - r - .12, z, .3, .18, .16, paint(0xc23b4e));
+    };
+    const clearOfRoute = (x, z, d) => pts.every(q => Math.hypot(q.x - x, q.z - z) > d);
+
+    // Trailhead arch over the path, snowmen and candy canes.
+    for (const x of [TRAILHEAD.x - 1.7, TRAILHEAD.x + 1.7]) {
+      box(x, -.2, -19.7, .18, 3.1, .18, LOG);
+      snowCap(x, 2.92, -19.7, .3, .3);
+    }
+    garland(TRAILHEAD.x - 1.7, 2.85, -19.7, TRAILHEAD.x + 1.7, 2.85, -19.7, 12, .38);
+    wreath(TRAILHEAD.x, 2.15, -19.7, .42, 1, 0);
+    candyCane(TRAILHEAD.x - 2.3, 0, -19.2, -1); candyCane(TRAILHEAD.x + 2.3, 0, -19.2, 1);
+    snowman(TRAILHEAD.x - 3.1, 0, -18.6, .95); snowman(TRAILHEAD.x + 3.2, 0, -18.8, .75);
+    gift(TRAILHEAD.x - 2.5, 0, -18.2, .5, 0xc23b4e); gift(TRAILHEAD.x + 2.6, 0, -18.3, .44, 0x357a3c);
+
+    // String-light posts alternating along the whole switchback,
+    // with a garland arch across the trail every so often.
+    for (let i = 4; i < pts.length - 6; i += 8) {
+      const p = pts[i], q = pts[i + 2], dx = q.x - p.x, dz = q.z - p.z, l = Math.hypot(dx, dz) || 1;
+      const px = -dz / l, pz = dx / l, side = (i / 8) % 2 ? 1 : -1;
+      const x = p.x + px * side * 1.45, z = p.z + pz * side * 1.45;
+      box(x, p.y - .35, z, .11, 1.25, .11, STEEL);
+      bulb(x, p.y + .9, z, i / 8, .19);
+      snowCap(x, p.y + 1.12, z, .24, .24);
+    }
+    for (let i = 40; i < pts.length - 20; i += 72) {
+      const p = pts[i], q = pts[i + 2], dx = q.x - p.x, dz = q.z - p.z, l = Math.hypot(dx, dz) || 1;
+      const px = -dz / l, pz = dx / l;
+      const ax = p.x - px * 1.5, az = p.z - pz * 1.5, bx = p.x + px * 1.5, bz = p.z + pz * 1.5;
+      for (const [x, z] of [[ax, az], [bx, bz]]) box(x, p.y - .3, z, .15, 3.0, .15, LOG);
+      garland(ax, p.y + 2.65, az, bx, p.y + 2.65, bz, 10, .34);
+      wreath(p.x, p.y + 2.0, p.z, .34, px, pz);
+    }
+
+    // Landing decorations, set off the tread on the outer edge.
+    landings.slice(0, -1).forEach((v, i) => {
+      if (i % 2) return;
+      const ox = v.in.x - v.out.x, oz = v.in.z - v.out.z, l = Math.hypot(ox, oz) || 1;
+      const x = v.x + ox / l * (v.R + 1.5), z = v.z + oz / l * (v.R + 1.5);
+      const y = heightAt(x, z);
+      if (!Number.isFinite(y) || Math.abs(y - v.y) > 1.4 || !clearOfRoute(x, z, 1.9)) return;
+      if (i % 4 === 0) snowman(x, y, z, .8);
+      else if (i % 4 === 2) { candyCane(x, y, z, 1); gift(x + .65, y, z + .3, .42, 0xd9a83c); }
+      else xmasTree(x, y, z, 2.6);
+    });
+
+    // Decorated firs scattered on the slopes (clear of trail/stream).
+    for (const [a, d, h] of [[-25, 21, 3.6], [18, 20, 3.2], [48, 17, 3.8], [-48, 15, 3.0],
+      [28, 14.5, 3.4], [-18, 13, 2.8], [62, 12.5, 3.2], [-78, 11, 2.7], [95, 10.5, 3.0],
+      [-105, 9.5, 2.6], [130, 8.8, 2.8], [-140, 8, 2.5], [165, 7.2, 2.6], [-35, 6.2, 2.4],
+      [40, 5.6, 2.4], [12, 23.5, 4.2], [-12, 22.5, 3.9]]) {
+      const p = polar(a, d), y = heightAt(p.x, p.z);
+      if (!Number.isFinite(y) || y < -.5 || !clearOfRoute(p.x, p.z, 3.1)) continue;
+      xmasTree(p.x, y - .1, p.z, h);
+      gift(p.x + .8, Math.max(y - .1, heightAt(p.x + .8, p.z)), p.z + .5, .4, 0xc23b4e);
+    }
+    // Snow patches on the upper slopes and summit shoulders.
+    for (const [a, d, w] of [[-20, 9, 3.4], [35, 8, 3], [80, 7, 2.6], [-95, 6.5, 2.8],
+      [140, 6, 2.4], [-160, 5.5, 2.6], [10, 12, 4], [-45, 11, 3.6], [55, 15, 4.2], [-30, 17, 4.4]]) {
+      const p = polar(a, d), y = heightAt(p.x, p.z);
+      if (!Number.isFinite(y) || !clearOfRoute(p.x, p.z, 2.2)) continue;
+      snowCap(p.x, y + .04, p.z, w, w * .7, a * .02);
+    }
+
+    // Summit: big tree, star beacon, garland ring, gifts, snowman,
+    // and bulbs along the glass walkway rails.
+    xmasTree(top.x + 2.35, ty, top.z - .7, 3.4);
+    gift(top.x + 1.55, ty, top.z + .15, .48, 0xc23b4e);
+    gift(top.x + 2.5, ty, top.z + .55, .4, 0x2e6f8e);
+    snowman(top.x - 2.45, ty, top.z + 1.15, .85);
+    candyCane(top.x - 1.7, ty, top.z + 2.5, -1); candyCane(top.x + 1.7, ty, top.z + 2.5, 1);
+    {
+      const bx = top.x - 2.55, bz = top.z - 1.3;
+      box(bx, ty, bz, .16, 3.2, .16, LOG);
+      for (let i = 0; i < 8; i++) bulb(bx, ty + .4 + i * .36, bz + .14, i, .15);
+      box(bx, ty + 3.35, bz, .62, .62, .62, glow(0xffd76b, 2.2), { ry: Math.PI / 4 });
+      box(bx, ty + 3.35, bz, .9, .18, .18, glow(0xffe9a8, 1.8));
+      box(bx, ty + 3.35, bz, .18, .18, .9, glow(0xffe9a8, 1.8));
+      solid(bx, bz, .35, .35, ty, 3.4);
+    }
+    for (let k = 0; k < 12; k++) {
+      const a0 = k / 12 * Math.PI * 2, a1 = (k + 1) / 12 * Math.PI * 2;
+      const ax = top.x + Math.sin(a0) * 3.05, az = top.z + Math.cos(a0) * 3.05;
+      const bx = top.x + Math.sin(a1) * 3.05, bz = top.z + Math.cos(a1) * 3.05;
+      if (az > top.z + 2.1 && Math.abs(ax - top.x) < 1.5) continue; // arrival gap
+      box(ax, ty, az, .1, .95, .1, STEEL);
+      garland(ax, ty + .95, az, bx, ty + .95, bz, 5, .16);
+    }
+    for (let z = walk.z1 - .4; z >= walk.z0 + .4; z -= .8)
+      for (const a of [-1, 1]) bulb(top.x + a * (half + .06), walk.y + 1.02, z, Math.round(z * 2) + (a > 0 ? 3 : 0), .14);
+    wreath(top.x, ty + 1.7, top.z + 2.62, .4, 1, 0);
+  }
+
   const vegetation = new THREE.Group(); vegetation.name = 'mountain-planting';
   for (const mesh of B.build(materials)) vegetation.add(mesh);
   root.add(vegetation);

@@ -27,9 +27,12 @@ export const STAIRS = { x0: -6.5, x1: -4.2, z0: -5, z1: 1 };
 // (world/mountain.js: peak 23 m at (2, -48), trailhead behind the
 // villa), garage west, court east, coffee bar south-west, pool south.
 export const MOUNTAIN = { x: 2, z: -48, r: 26, h: 23, trailhead: { x: 2, z: -20.6 } };
-// Stone lookout tower at the mountain foot, east of the trailhead
-// (world/tower.js; a site with its own two floors, like the mountain).
+// Stone lookout tower (world/tower.js; a site with its own two
+// floors, like the mountain). TOWER is the local build footprint;
+// the finished tower is rotated 90 degrees and set down on the
+// east coast at TOWER_SITE, so its open terrace faces the sea.
 export const TOWER = { x0: 11, x1: 19, z0: -24, z1: -15, groundY: 0.08, upperY: 3.35 };
+export const TOWER_SITE = { x: 29, z: -19.5 }; // world centre; terrace/door face east
 export const GARAGE = { x0: -26, x1: -18, z0: -10, z1: 0 };
 export const COURT = { x0: 18, x1: 30, z0: -8, z1: 5 };
 export const COFFEE = { x0: -27, x1: -18, z0: 8, z1: 17 };
@@ -77,8 +80,9 @@ export const STATIONS = [
   // Click the mountain (or its stairs) to climb to the summit. No card.
   { id: 'mountain', name: '后山', en: 'Mountain', icon: 'mountain', at: [2, -19.2], look: [2, -48], page: false,
     show: [[2, 36, 14], [2, 12, -48]], showPortrait: [[2, 56, 36], [2, 13, -50]] },
-  // Stone lookout tower by the trailhead; stand on the path, look up at it.
-  { id: 'tower', name: '石塔瞭望台', en: 'Lookout tower', icon: 'eye', at: [15, -12.7], look: [15, -19.5], page: false },
+  // Stone lookout tower on the east coast; stand on the shore path
+  // east of it, looking west at the sea-facing terrace.
+  { id: 'tower', name: '石塔瞭望台', en: 'Lookout tower', icon: 'eye', at: [36.4, -19.5], look: [29, -19.5], page: false },
   { id: 'garage', name: '车库', en: 'Garage', icon: 'gear', at: [-16.2, -5], look: [-23, -5], page: false },
   { id: 'court', name: '球场', en: 'Court', icon: 'court', at: [16.2, -1.5], look: [25, -1.5], page: false },
   { id: 'coffee', name: '咖啡吧', en: 'Coffee bar', icon: 'coffee', at: [-16.2, 12.5], look: [-23, 12.5], page: false },
@@ -140,7 +144,7 @@ export const PETS = {
 export const FOREST = [
   // Mountain foot shoulders and far corners (the mountain itself is
   // its own site in mountain.js; keep the trailhead path clear).
-  [-27, -18], [27, -18], [-29, -23], [29, -23],
+  [-27, -18], [-29, -23], // east side cleared for the seaside tower
   // Flanks, clear of garage (west), court (east) and coffee deck.
   [-29, -5], [-30, 3],
   // Foreground framing pair and south lawn corners.
@@ -151,7 +155,7 @@ export const FOREST = [
 ];
 
 // The baked lamp light covers the villa, terrace and pool.
-export const LIGHT_VOLUME = { min: [-28, -2, -26], extent: [58, 14, 54], size: [44, 16, 44] };
+export const LIGHT_VOLUME = { min: [-28, -2, -26], extent: [67, 14, 54], size: [48, 16, 44] };
 // The weather's shelter map covers the island.
 export const SHELTER = { x0: -64, z0: -80, w: 128, d: 128 };
 // Flying out of the house goes through the front doors.

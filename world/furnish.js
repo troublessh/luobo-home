@@ -786,6 +786,15 @@ export function furnish({ layer }) {
     for (const [x, z] of [[-3.4, -14.6], [3.4, -14.6], [-6, -16.5], [6, -16.5]])
       for (let i = 0; i < 5; i++) bulb(x + 0.24, 0.35 + i * 0.32, z, i + Math.round(x));
     bake('xmas-trail', 2, 2.2, -17.5, 2.0, 10, [0, -1, 0]);
+    // Shore path to the seaside tower: candy canes and bulbs along
+    // the back-garden path east, then up the coast to its door.
+    for (let x = 17; x <= 33; x += 4) { candyCane(x, -12.55, x % 8 ? 1 : -1); bulb(x + 2, 0.55, -12.55, x); }
+    for (let z = -12; z >= -23; z -= 3.5) bulb(36.65, 0.55, z, Math.round(z));
+    xmasTree(23.5, -11.3, 3.6);
+    gift(22.5, 0, -10.6, 0.5, 0xc23b4e); gift(24.4, 0, -10.7, 0.42, 0xd9a83c);
+    snowman(22.6, -16.8, 0.9);
+    snow(29, 0.015, -11.8, 7, 2.2, 0.07); snow(35.8, 0.015, -19.5, 2.2, 7, 0.07);
+    bake('xmas-shore', 33, 2.4, -16, 2.2, 11, [0, -1, 0]);
     bake('xmas-coffee', -22.5, 3.0, 12.5, 2.2, 10, [0, -1, 0]);
     bake('xmas-garage', -22, 3.6, 1.2, 2.0, 10, [0, -1, 0.3]);
   }

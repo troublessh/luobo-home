@@ -1,8 +1,12 @@
-// The stone lookout tower （石塔瞭望台） at the foot of the back
-// mountain, east of the trailhead: an original medieval-flavoured
-// build (stone-brick ground floor, timber-framed upper floor,
-// deepslate pitched roof, south lookout balcony over the villa and
-// pool). Inside: a storage room with crates, barrels, furnace and
+// The stone lookout tower （石塔瞭望台） on the east coast, right of
+// the back mountain: an original medieval-flavoured build
+// (stone-brick ground floor, timber-framed upper floor, deepslate
+// pitched roof, open lookout terrace facing east over the sea).
+// It is built in local coordinates (terrace to local south) and
+// then rotated 90 degrees onto TOWER_SITE, so local south becomes
+// world east; solids, nav obstacles, lighting and the site
+// interface are all transformed with it. Inside: a storage room
+// with crates, barrels, furnace and
 // workbench below, and a bedroom with red bed, bookshelf, map desk
 // and tool display above, reached by a two-flight stone stair:
 // the entrance is on the right (east) side of the storage room,
@@ -18,7 +22,7 @@
 // (level 0) so click-to-walk routes do not cut through the tower.
 import * as THREE from 'three';
 import { BoxBatch } from '@engine/world/blocks.js';
-import { TOWER } from './layout.js';
+import { TOWER, TOWER_SITE } from './layout.js';
 
 const T = TOWER;
 const CX = (T.x0 + T.x1) / 2, CZ = (T.z0 + T.z1) / 2;
@@ -32,6 +36,15 @@ const LANDING = { x0: 16.0, x1: IN.x1, z0: IN.z0, z1: -22.35 };
 const FLIGHT2 = { z0: IN.z0, z1: -22.35, xEast: 16.0, xWest: 12.4, steps: 6 };
 const LAND_Y = GY + (UY - GY) / 2;
 const BALCONY = { x0: 11.8, x1: 18.2, z0: T.z1, z1: T.z1 + 2.3 };
+// Local -> world: rotate 90 degrees (local south/terrace -> world
+// east/sea) about the tower centre, then set down on the coast.
+const toWorld = (x, z) => ({ x: TOWER_SITE.x + (z - CZ), z: TOWER_SITE.z - (x - CX) });
+const toLocal = (x, z) => ({ x: CX - (z - TOWER_SITE.z), z: CZ + (x - TOWER_SITE.x) });
+const rectToWorld = (r) => {
+  const a = toWorld(r.x0, r.z0), b = toWorld(r.x1, r.z1);
+  return { ...r, x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x),
+           z0: Math.min(a.z, b.z), z1: Math.max(a.z, b.z) };
+};
 
 const M = {
   stoneBrick: { tex: 'white_brick', tint: 0x8d959d },
@@ -528,28 +541,28 @@ export function buildTower(layer, materials) {
   box(14.6, UY + 0.045, -19.6, 3.7, 0.012, 4.7, M.paint(0xa84a52));
   // Red bed on the east side of the main slab (north of it is the
   // flight-two stairwell), headboard against the guard rail.
-  piece(16.15, UY, -20.55, 1.7, 0.42, 2.9, M.walnut);
-  box(16.15, UY + 0.42, -20.55, 1.58, 0.26, 2.78, M.paint(0xf0e9dc));
-  box(16.15, UY + 0.68, -19.95, 1.58, 0.14, 1.75, M.paint(0xb03036));
-  box(16.15, UY + 0.68, -21.65, 1.25, 0.18, 0.55, M.paint(0xf7f3e8));
-  box(16.15, UY, -22.05, 1.7, 1.15, 0.14, M.walnut); // headboard
-  piece(14.95, UY, -21.65, 0.55, 0.55, 0.5, M.oak); // nightstand
-  lantern(14.95, UY + 0.62, -21.65);
+  piece(15.85, UY, -20.55, 1.7, 0.42, 2.9, M.walnut);
+  box(15.85, UY + 0.42, -20.55, 1.58, 0.26, 2.78, M.paint(0xf0e9dc));
+  box(15.85, UY + 0.68, -19.95, 1.58, 0.14, 1.75, M.paint(0xb03036));
+  box(15.85, UY + 0.68, -21.65, 1.25, 0.18, 0.55, M.paint(0xf7f3e8));
+  box(15.85, UY, -22.05, 1.7, 1.15, 0.14, M.walnut); // headboard
+  piece(17.15, UY, -21.65, 0.5, 0.55, 0.5, M.oak); // nightstand (east side)
+  lantern(17.15, UY + 0.62, -21.65);
   // Bookshelf along the north guard rail, west of the bed.
   piece(13.55, UY, -21.95, 2.2, 2.35, 0.55, M.books);
   box(13.55, UY + 2.35, -21.95, 2.3, 0.09, 0.62, M.walnut);
   // Map desk by the balcony door, with map, book and candle.
-  piece(16.4, UY + 0.76, -16.15, 1.9, 0.09, 0.95, M.walnut);
-  for (const [x, z] of [[15.6, -16.5], [17.2, -16.5], [15.6, -15.8], [17.2, -15.8]])
+  piece(16.7, UY + 0.76, -16.15, 1.9, 0.09, 0.95, M.walnut);
+  for (const [x, z] of [[15.9, -16.5], [17.5, -16.5], [15.9, -15.8], [17.5, -15.8]])
     box(x, UY, z, 0.1, 0.76, 0.1, M.walnut);
-  box(16.25, UY + 0.85, -16.15, 1.05, 0.025, 0.7, M.paint(0xe8dcbc), { ry: 0.12 }); // map
-  box(16.25, UY + 0.875, -16.15, 0.7, 0.012, 0.08, M.paint(0x9a7a4a), { ry: 0.5 });
-  box(16.9, UY + 0.85, -15.95, 0.36, 0.07, 0.28, M.paint(0x6a3a5a)); // book
-  box(15.75, UY + 0.85, -16.45, 0.09, 0.22, 0.09, M.paint(0xf2ead8)); // candle
-  box(15.75, UY + 1.07, -16.45, 0.05, 0.09, 0.05, M.glow(0xffc46b, 1.7));
-  piece(16.35, UY, -17.15, 0.58, 0.09, 0.55, M.paint(0xa8323a)); // chair seat
-  box(16.35, UY + 0.09, -17.42, 0.58, 0.75, 0.09, M.walnut);
-  for (const [x, z] of [[16.13, -17.32], [16.57, -17.32], [16.13, -16.98], [16.57, -16.98]])
+  box(16.55, UY + 0.85, -16.15, 1.05, 0.025, 0.7, M.paint(0xe8dcbc), { ry: 0.12 }); // map
+  box(16.55, UY + 0.875, -16.15, 0.7, 0.012, 0.08, M.paint(0x9a7a4a), { ry: 0.5 });
+  box(17.2, UY + 0.85, -15.95, 0.36, 0.07, 0.28, M.paint(0x6a3a5a)); // book
+  box(16.05, UY + 0.85, -16.45, 0.09, 0.22, 0.09, M.paint(0xf2ead8)); // candle
+  box(16.05, UY + 1.07, -16.45, 0.05, 0.09, 0.05, M.glow(0xffc46b, 1.7));
+  piece(17.3, UY, -17.15, 0.58, 0.09, 0.55, M.paint(0xa8323a)); // chair seat
+  box(17.3, UY + 0.09, -17.42, 0.58, 0.75, 0.09, M.walnut);
+  for (const [x, z] of [[17.08, -17.32], [17.52, -17.32], [17.08, -16.98], [17.52, -16.98]])
     box(x, UY, z, 0.08, 0.5, 0.08, M.walnut);
   // Tool display on the north wall: sword, pickaxes, shield.
   box(13.9, UY + 1.05, IN.z0 + 0.06, 1.7, 1.7, 0.08, M.stoneDark);
@@ -585,37 +598,37 @@ export function buildTower(layer, materials) {
   for (const dz of [-0.16, 0.16]) box(12.1, UY + 1.05, -18.55 + dz, 0.06, 0.34, 0.07, M.steel);
   box(12.08, UY + 0.12, -18.55, 0.04, 0.05, 1.2, M.oak);
   // Armchair + side table + floor lantern by the east window.
-  piece(14.35, UY + 0.42, -18.35, 0.95, 0.24, 0.9, M.paint(0x7a3a44));
-  box(14.35, UY, -18.35, 0.9, 0.42, 0.85, M.walnut);
-  box(14.35, UY + 0.42, -18.82, 0.95, 0.85, 0.18, M.paint(0x8e4450));
-  for (const dx of [-0.52, 0.52]) box(14.35 + dx, UY + 0.55, -18.35, 0.18, 0.32, 0.85, M.paint(0x8e4450));
-  piece(15.45, UY + 0.58, -18.35, 0.55, 0.08, 0.55, M.oak);
-  box(15.45, UY, -18.35, 0.13, 0.58, 0.13, M.walnut);
-  box(15.45, UY + 0.66, -18.35, 0.34, 0.06, 0.26, M.paint(0x4a7a3a));
-  lantern(13.35, UY + 0.95, -18.6);
-  box(13.35, UY, -18.6, 0.09, 0.95, 0.09, M.black);
+  piece(13.6, UY + 0.42, -18.35, 0.95, 0.24, 0.9, M.paint(0x7a3a44));
+  box(13.6, UY, -18.35, 0.9, 0.42, 0.85, M.walnut);
+  box(13.6, UY + 0.42, -18.82, 0.95, 0.85, 0.18, M.paint(0x8e4450));
+  for (const dx of [-0.52, 0.52]) box(13.6 + dx, UY + 0.55, -18.35, 0.18, 0.32, 0.85, M.paint(0x8e4450));
+  piece(12.7, UY + 0.58, -18.35, 0.5, 0.08, 0.5, M.oak);
+  box(12.7, UY, -18.35, 0.13, 0.58, 0.13, M.walnut);
+  box(12.7, UY + 0.66, -18.35, 0.34, 0.06, 0.26, M.paint(0x4a7a3a));
+  lantern(12.55, UY + 0.95, -17.55);
+  box(12.55, UY, -17.55, 0.09, 0.95, 0.09, M.black);
   // Desk + chair by the south opening (window desk, west side),
   // facing out over the terrace.
-  piece(13.55, UY + 0.76, -16.05, 1.75, 0.09, 0.9, M.oak);
-  for (const [x, z] of [[12.8, -16.38], [14.3, -16.38], [12.8, -15.72], [14.3, -15.72]])
+  piece(13.15, UY + 0.76, -16.05, 1.75, 0.09, 0.9, M.oak);
+  for (const [x, z] of [[12.4, -16.38], [13.9, -16.38], [12.4, -15.72], [13.9, -15.72]])
     box(x, UY, z, 0.1, 0.76, 0.1, M.walnut);
-  box(13.45, UY + 0.85, -16.05, 0.85, 0.025, 0.6, M.paint(0xf2ead8), { ry: 0.08 });
-  box(14.05, UY + 0.85, -15.85, 0.36, 0.07, 0.28, M.paint(0xa8323a));
-  box(12.95, UY + 0.85, -16.3, 0.3, 0.3, 0.3, M.paint(0xa85f3d));
-  box(12.95, UY + 1.15, -16.3, 0.4, 0.36, 0.4, M.leaf(0x548544));
-  box(13.95, UY + 0.85, -16.32, 0.09, 0.22, 0.09, M.paint(0xf2ead8));
-  box(13.95, UY + 1.07, -16.32, 0.05, 0.09, 0.05, M.glow(0xffc46b, 1.7));
-  piece(13.55, UY + 0.46, -17.05, 0.58, 0.09, 0.55, M.paint(0xa8323a));
-  box(13.55, UY + 0.55, -17.32, 0.58, 0.75, 0.09, M.walnut);
-  for (const [x, z] of [[13.33, -17.22], [13.77, -17.22], [13.33, -16.88], [13.77, -16.88]])
+  box(13.05, UY + 0.85, -16.05, 0.85, 0.025, 0.6, M.paint(0xf2ead8), { ry: 0.08 });
+  box(13.65, UY + 0.85, -15.85, 0.36, 0.07, 0.28, M.paint(0xa8323a));
+  box(12.55, UY + 0.85, -16.3, 0.3, 0.3, 0.3, M.paint(0xa85f3d));
+  box(12.55, UY + 1.15, -16.3, 0.4, 0.36, 0.4, M.leaf(0x548544));
+  box(13.55, UY + 0.85, -16.32, 0.09, 0.22, 0.09, M.paint(0xf2ead8));
+  box(13.55, UY + 1.07, -16.32, 0.05, 0.09, 0.05, M.glow(0xffc46b, 1.7));
+  piece(12.35, UY + 0.46, -17.05, 0.58, 0.09, 0.55, M.paint(0xa8323a));
+  box(12.35, UY + 0.55, -17.32, 0.58, 0.75, 0.09, M.walnut);
+  for (const [x, z] of [[12.13, -17.22], [12.57, -17.22], [12.13, -16.88], [12.57, -16.88]])
     box(x, UY, z, 0.08, 0.46, 0.08, M.walnut);
   // Chest at the bed foot, slippers, books on nightstand, banner,
   // paintings, plant stands, candles along the opening.
-  piece(16.15, UY, -18.55, 1.45, 0.55, 0.7, M.walnut);
-  box(16.15, UY + 0.55, -18.55, 1.52, 0.1, 0.77, M.oak);
+  piece(16.45, UY, -18.55, 1.45, 0.55, 0.7, M.walnut);
+  box(16.45, UY + 0.55, -18.55, 1.52, 0.1, 0.77, M.oak);
   for (const dx of [-0.22, 0.22]) box(15.35 + dx, UY + 0.02, -19.6, 0.2, 0.09, 0.42, M.paint(0xb03036));
-  box(14.95, UY + 0.55, -21.65, 0.4, 0.09, 0.3, M.paint(0x2e6f8e));
-  box(14.95, UY + 0.64, -21.65, 0.34, 0.08, 0.26, M.paint(0xd9b45c));
+  box(17.15, UY + 0.55, -21.65, 0.4, 0.09, 0.3, M.paint(0x2e6f8e));
+  box(17.15, UY + 0.64, -21.65, 0.34, 0.08, 0.26, M.paint(0xd9b45c));
   box(18.55, UY + 1.15, -22.2, 0.07, 1.5, 0.85, M.paint(0xa8323a));
   box(18.5, UY + 1.72, -22.2, 0.04, 0.36, 0.36, M.paint(0xe8dcbc));
   box(IN.x1 - 0.07, UY + 1.6, -16.9, 0.07, 0.8, 1.05, M.walnut);
@@ -686,7 +699,7 @@ export function buildTower(layer, materials) {
     gift(12.95, UY, -13.35, 0.38, 0xc23b4e);
     miniTree(12.05, GY, -15.9, 0.8);
     gift(12.7, GY, -16.45, 0.36, 0x357a3c);
-    gift(15.15, UY, -19.15, 0.44, 0xc23b4e); gift(15.65, UY, -18.95, 0.34, 0x5a8a44);
+    gift(12.05, UY, -20.1, 0.44, 0xc23b4e); gift(12.05, UY, -19.45, 0.34, 0x5a8a44);
     // Stockings on the north guard rail / tool-display wall.
     for (let i = 0; i < 3; i++) {
       const x = 13.2 + i * 0.55;
@@ -722,12 +735,17 @@ export function buildTower(layer, materials) {
 
   const group = new THREE.Group(); group.name = 'tower';
   for (const mesh of B.build(materials)) group.add(mesh);
+  // Rotate local south to world east and move to the coast:
+  // world = R(local - centre) + TOWER_SITE, R = rotation.y of 90deg.
+  group.rotation.y = Math.PI / 2;
+  group.position.set(TOWER_SITE.x - CZ, 0, TOWER_SITE.z + CX);
 
   // ---------- Site interface (levels / collision / picking) ----------
   const inRect = (r, x, z) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1;
   const flight1Y = (z) => GY + (FLIGHT1.zBot - z) / (FLIGHT1.zBot - FLIGHT1.zTop) * (LAND_Y - GY);
   const flight2Y = (x) => LAND_Y + (FLIGHT2.xEast - x) / (FLIGHT2.xEast - FLIGHT2.xWest) * (UY - LAND_Y);
-  function levels(x, z, out) {
+  function levels(wx, wz, out) {
+    const { x, z } = toLocal(wx, wz);
     if (inRect({ ...IN, z1: T.z1 }, x, z)) out.push({ y: GY, site: 'tower' });
     if (x >= 14.3 && x <= 15.7) for (const st of stepTops)
       if (z >= st.z0 && z <= st.z1) out.push({ y: st.y, site: 'tower', tread: true });
@@ -741,11 +759,11 @@ export function buildTower(layer, materials) {
     if (upperMain || arrival || inRect(BALCONY, x, z)) out.push({ y: UY, site: 'tower' });
   }
   const BODY = 1.8, RADIUS = 0.3;
-  const obstructed = (x, z, feet) => solids.some(b =>
-    x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && b.y0 < feet + BODY && b.y1 > feet + 0.05);
-  const collides = (x, feet, z) => solids.some(b =>
+  const obstructed = (wx, wz, feet) => { const { x, z } = toLocal(wx, wz); return solids.some(b =>
+    x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && b.y0 < feet + BODY && b.y1 > feet + 0.05); };
+  const collides = (wx, feet, wz) => { const { x, z } = toLocal(wx, wz); return solids.some(b =>
     x + RADIUS > b.x0 && x - RADIUS < b.x1 && z + RADIUS > b.z0 && z - RADIUS < b.z1 &&
-    feet + BODY > b.y0 && feet < b.y1);
+    feet + BODY > b.y0 && feet < b.y1); };
   const insideSolid = (x, y, z, pad = 0) => solids.some(b =>
     x >= b.x0 - pad && x <= b.x1 + pad && z >= b.z0 - pad && z <= b.z1 + pad && y >= b.y0 - pad && y <= b.y1 + pad);
   function march(ray, from, to, step, pad) {
@@ -759,29 +777,43 @@ export function buildTower(layer, materials) {
   const bounds = new THREE.Box3(
     new THREE.Vector3(T.x0 - 1, -1, T.z0 - 1),
     new THREE.Vector3(T.x1 + 1, ridgeY + 1, BALCONY.z1 + 1));
-  function pick(ray) {
+  const rayToLocal = (ray) => {
+    const o = toLocal(ray.origin.x, ray.origin.z);
+    return new THREE.Ray(
+      new THREE.Vector3(o.x, ray.origin.y, o.z),
+      new THREE.Vector3(-ray.direction.z, ray.direction.y, ray.direction.x).normalize());
+  };
+  function pick(worldRay) {
+    const ray = rayToLocal(worldRay);
     const entry = new THREE.Vector3();
     const start = bounds.containsPoint(ray.origin) ? 0
       : ray.intersectBox(bounds, entry) ? ray.origin.distanceTo(entry) : -1;
     if (start < 0) return null;
     const t = march(ray, start, start + 60, 0.2, 0.02);
-    return t === null ? null : { t, point: ray.at(t, new THREE.Vector3()), site: 'tower' };
+    if (t === null) return null;
+    const lp = ray.at(t, new THREE.Vector3()), wp = toWorld(lp.x, lp.z);
+    return { t, point: new THREE.Vector3(wp.x, lp.y, wp.z), site: 'tower' };
   }
   function viewBlock(origin, dir, length) {
-    const ray = new THREE.Ray(origin, dir);
+    const ray = rayToLocal(new THREE.Ray(origin, dir));
     const t = march(ray, 1.1, length, 0.25, -0.08);
     return t === null ? Infinity : t;
   }
 
+  const hotA = toWorld(T.x0, T.z0), hotB = toWorld(T.x1, BALCONY.z1);
   return {
     group,
-    obstacles: navObstacles,
-    lighting,
+    obstacles: navObstacles.map(rectToWorld),
+    lighting: lighting.map(l => {
+      const w = toWorld(l.position[0], l.position[2]);
+      return { ...l, position: [w.x, l.position[1], w.z] };
+    }),
     hotspot: { id: 'tower', box: new THREE.Box3(
-      new THREE.Vector3(T.x0, 0, T.z0), new THREE.Vector3(T.x1, ridgeY, BALCONY.z1)) },
+      new THREE.Vector3(Math.min(hotA.x, hotB.x), 0, Math.min(hotA.z, hotB.z)),
+      new THREE.Vector3(Math.max(hotA.x, hotB.x), ridgeY, Math.max(hotA.z, hotB.z))) },
     site: {
       levels, obstructed, collides, pick, viewBlock,
-      spots: () => [{ x: 15, z: -13.6 }, { x: 15.5, z: BALCONY.z1 - 0.7 }],
+      spots: () => [toWorld(15, -13.6), toWorld(15.5, BALCONY.z1 - 0.7)],
     },
   };
 }
