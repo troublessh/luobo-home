@@ -3,7 +3,7 @@
 // overhang. The pool basin is excavated in front of the terrace and
 // lined with pale aqua tile; low hedges edge the lawn. One palette
 // throughout — light wood, black, off-white, grass green, pool blue.
-import { HOUSE, LOFT, POOL, TERRACE, PATH, MAILBOX, PORTAL, GARAGE, COURT, COFFEE } from './layout.js';
+import { HOUSE, LOFT, POOL, TERRACE, PATH, MAILBOX, PORTAL, GARAGE, COURT, COFFEE, TOWER } from './layout.js';
 import { inRect } from '@engine/world/terrain.js';
 
 const inFootprint = (x, z) => inRect(HOUSE, x, z);
@@ -42,7 +42,8 @@ export function surfaceAt(x, z) {
   if (inRect({ x0: -18, x1: -12, z0: -6, z1: -4 }, x, z)) return 'pavers';
   if (inRect({ x0: 12, x1: 18, z0: -2, z1: 0 }, x, z)) return 'pavers';
   if (inRect({ x0: -18, x1: -12, z0: 11, z1: 13 }, x, z)) return 'pavers';
-  if (inRect({ x0: -14, x1: 14, z0: -15, z1: -13 }, x, z)) return 'pavers';
+  if (inRect({ x0: -14, x1: 19, z0: -15, z1: -13 }, x, z)) return 'pavers';
+  if (inRect(TOWER, x, z)) return 'wood_floor';
   // Trailhead path north from the back garden to the mountain stairs.
   if (inRect({ x0: 0, x1: 4, z0: -22, z1: -13 }, x, z)) return 'pavers';
   if (inRect(PATH, x, z)) return 'pavers';

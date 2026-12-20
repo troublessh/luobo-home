@@ -581,6 +581,214 @@ export function furnish({ layer }) {
   for (const x of [-18.5, -16.6]) for (const z of [10.9, 13.1]) post(x, z);
   strip(-16.6, 12);
   bake('corridor-coffee', -16.6, 2.4, 12, 1.4, 8, [0, -1, 0]);
+  // ---------- Christmas dressing (whole site) ----------
+  {
+    const bulbCols = [0xff4a4a, 0xffc46b, 0x5ad06a, 0x5ab8ff, 0xff7ac2, 0xfff2c4];
+    const bulb = (x, y, z, i, s = 0.15) => B.box(x, y, z, s, s * 1.2, s, L.light(bulbCols[i % 6], 1.7));
+    const snow = (x, y, z, w, d, h = 0.09) => B.box(x, y, z, w, h, d, L.paint(0xf4f7fa));
+    const gift = (x, y, z, s, tint, footIt = true) => {
+      B.box(x, y, z, s, s * 0.75, s, L.paint(tint));
+      B.box(x, y + s * 0.75, z, s + 0.05, 0.07, s * 0.3, L.paint(0xf2ead8));
+      B.box(x, y + s * 0.75, z, s * 0.3, 0.07, s + 0.05, L.paint(0xf2ead8));
+      B.box(x, y + s * 0.82, z, 0.18, 0.12, 0.18, L.paint(0xd9a83c));
+      if (footIt && y < 0.2) foot(x, z, s + 0.15, s + 0.15);
+    };
+    const xmasTree = (x, z, h, y0 = 0, footIt = true) => {
+      B.box(x, y0, z, 0.55 * h / 3, 0.4 * h / 3, 0.55 * h / 3, L.paint(0xa8323a));
+      B.box(x, y0 + 0.35 * h / 3, z, 0.2, 0.55 * h / 3, 0.2, L.walnut);
+      const tiers = 5;
+      for (let i = 0; i < tiers; i++) {
+        const w = (2.5 - i * 0.42) * h / 3, ty = y0 + h * (0.2 + i * 0.145);
+        B.box(x, ty, z, w, h * 0.19, w, { tex: 'hedge', tint: i % 2 ? 0x9fd8a8 : 0xb8e6bc });
+        snow(x, ty + h * 0.19, z, w * 0.94, w * 0.94, 0.06);
+        const n = 10 - i;
+        for (let j = 0; j < n; j++) {
+          const a = j / n * Math.PI * 2 + i * 0.65;
+          bulb(x + Math.cos(a) * w * 0.53, ty + h * 0.07, z + Math.sin(a) * w * 0.53, i * 7 + j, 0.16);
+          if (j % 3 === 0) B.box(x + Math.cos(a + 0.3) * w * 0.54, ty + h * 0.13, z + Math.sin(a + 0.3) * w * 0.54,
+            0.17, 0.17, 0.17, L.paint([0xc23b4e, 0xd9a83c, 0xe8e2f2][j % 3]));
+        }
+      }
+      B.box(x, y0 + h * 0.97, z, 0.42, 0.42, 0.42, L.light(0xffd76b, 2.0), { ry: Math.PI / 4 });
+      B.box(x, y0 + h * 0.97 + 0.1, z, 0.16, 0.55, 0.16, L.light(0xffe9a0, 2.0));
+      if (footIt && y0 < 0.2) foot(x, z, Math.min(3.4, h * 0.62), Math.min(3.4, h * 0.62));
+    };
+    const garland = (x0, y0, z0, x1, y1, z1, n, sag = 0.32) => {
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t;
+        const y = y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * sag;
+        B.box(x, y, z, 0.26, 0.22, 0.26, { tex: 'hedge', tint: 0xa8dcb0 });
+        bulb(x, y - 0.18, z, i);
+        if (i % 4 === 2) B.box(x, y + 0.2, z, 0.16, 0.16, 0.16, L.paint(0xc23b4e));
+      }
+    };
+    const wreath = (x, y, z, r = 0.42, axis = 'z') => {
+      for (let i = 0; i < 12; i++) {
+        const a = i / 12 * Math.PI * 2;
+        const dx = axis === 'z' ? Math.cos(a) * r : 0, dz = axis === 'x' ? Math.cos(a) * r : 0;
+        B.box(x + dx, y + Math.sin(a) * r, z + dz, 0.24, 0.24, 0.24, { tex: 'hedge', tint: 0xa8dcb0 });
+        if (i % 2 === 0) bulb(x + dx, y + Math.sin(a) * r, z + dz + (axis === 'z' ? 0.14 : 0), i, 0.13);
+      }
+      B.box(x, y - r - 0.16, z + (axis === 'z' ? 0.1 : 0), 0.36, 0.2, 0.14, L.paint(0xc23b4e));
+    };
+    const snowman = (x, z, s = 1, hat = 0xc23b4e) => {
+      B.box(x, 0, z, 1.05 * s, 0.85 * s, 1.05 * s, L.paint(0xf4f7fa));
+      B.box(x, 0.85 * s, z, 0.75 * s, 0.68 * s, 0.75 * s, L.paint(0xf8fbfd));
+      B.box(x, 1.53 * s, z, 0.52 * s, 0.5 * s, 0.52 * s, L.paint(0xffffff));
+      B.box(x, 1.72 * s, z + 0.36 * s, 0.13, 0.13, 0.38, L.paint(0xe07a2e));
+      for (const dx of [-0.13, 0.13]) B.box(x + dx * s, 1.88 * s, z + 0.27 * s, 0.08, 0.08, 0.05, L.black);
+      B.box(x, 2.03 * s, z, 0.68 * s, 0.1, 0.68 * s, L.paint(hat));
+      B.box(x, 2.13 * s, z, 0.46 * s, 0.44 * s, 0.46 * s, L.paint(hat));
+      B.box(x, 1.42 * s, z, 0.62 * s, 0.18, 0.62 * s, L.paint(0x357a3c));
+      for (const dx of [-0.58, 0.58]) B.box(x + dx * s, 1.18 * s, z, 0.62, 0.09, 0.09, L.walnut, { rz: dx > 0 ? -0.5 : 0.5 });
+      for (let i = 0; i < 3; i++) B.box(x, (0.55 + i * 0.32) * s, z + 0.42 * s, 0.11, 0.11, 0.06, L.black);
+      foot(x, z, 1.2 * s, 1.2 * s);
+    };
+    const candyCane = (x, z, flip = 1) => {
+      for (let i = 0; i < 6; i++)
+        B.box(x, i * 0.26, z, 0.17, 0.26, 0.17, L.paint(i % 2 ? 0xf4f7fa : 0xc23b4e));
+      B.box(x + flip * 0.18, 1.56, z, 0.5, 0.17, 0.17, L.paint(0xc23b4e));
+      B.box(x + flip * 0.38, 1.3, z, 0.17, 0.42, 0.17, L.paint(0xf4f7fa));
+      foot(x, z, 0.35, 0.35);
+    };
+
+    // Big tree on the east lawn by the pool + gifts, second tree west.
+    xmasTree(15.4, 17.4, 6.8);
+    gift(13.55, 0, 16.0, 0.75, 0xc23b4e); gift(17.25, 0, 18.15, 0.62, 0x2e6f8e);
+    gift(14.6, 0, 15.9, 0.55, 0x357a3c); gift(16.5, 0, 16.1, 0.48, 0xd9a83c);
+    gift(13.55, 0.56, 16.0, 0.45, 0x5a8a44);
+    bake('xmas-big-tree', 15.4, 3.4, 17.4, 3.0, 13, [0, -1, 0]);
+    xmasTree(-14.6, 20.2, 4.6);
+    gift(-13.4, 0, 21.3, 0.6, 0xc23b4e); gift(-15.7, 0, 21.2, 0.5, 0xd9a83c);
+    bake('xmas-west-tree', -14.6, 2.6, 20.2, 2.2, 10, [0, -1, 0]);
+    // Snowman family + candy-cane path + snow patches.
+    snowman(-6.6, 22.6, 1.05); snowman(7.2, 24.6, 0.78, 0x357a3c); snowman(-17.5, 5.5, 0.9);
+    for (let z = 19.2; z <= 27.2; z += 2.0) { candyCane(-2.65, z, -1); candyCane(2.65, z, 1); }
+    for (const [x, z, w, d] of [[-8, 19, 4.5, 2.6], [9, 21.5, 5, 3], [-15, 14, 4, 3.4], [17, 8, 4.6, 3.2],
+      [-8, -16.5, 5, 2.6], [12.5, -9, 3.6, 4.4], [24, 9.5, 6, 3], [-22, 20, 5.5, 3.4], [5, 27.5, 6, 2.4],
+      [-11.8, 10, 1.6, 6], [11.8, 10, 1.6, 6]])
+      snow(x, 0.015, z, w, d, 0.07);
+    // String lights + garlands: villa eaves, facade beam, pillars.
+    garland(-11, 7.72, 3.25, -5.5, 7.72, 3.25, 14); garland(-5.5, 7.72, 3.25, 0, 7.72, 3.25, 14);
+    garland(0, 7.72, 3.25, 5.5, 7.72, 3.25, 14); garland(5.5, 7.72, 3.25, 11, 7.72, 3.25, 14);
+    garland(-11, 3.82, 2.52, -5.5, 3.82, 2.52, 14, 0.26); garland(-5.5, 3.82, 2.52, 0, 3.82, 2.52, 14, 0.26);
+    garland(0, 3.82, 2.52, 5.5, 3.82, 2.52, 14, 0.26); garland(5.5, 3.82, 2.52, 11, 3.82, 2.52, 14, 0.26);
+    for (const x of [-10.9, 10.9]) for (let i = 0; i < 12; i++) bulb(x, 0.5 + i * 0.58, 2.62, i);
+    wreath(0, 1.95, 2.58, 0.46);
+    // Nutcrackers flanking the front door.
+    for (const x of [-2.05, 2.05]) {
+      B.box(x, 0, 3.15, 0.52, 0.85, 0.44, L.paint(0xc23b4e));
+      B.box(x, 0.85, 3.15, 0.46, 0.5, 0.42, L.paint(0xf0c8a0));
+      B.box(x, 1.35, 3.15, 0.52, 0.55, 0.48, L.black);
+      B.box(x, 1.9, 3.15, 0.58, 0.1, 0.54, L.paint(0xd9a83c));
+      B.box(x, 0.45, 3.4, 0.4, 0.14, 0.06, L.paint(0xd9a83c));
+      foot(x, 3.15, 0.65, 0.6);
+    }
+    gift(-3.1, 0, 3.3, 0.62, 0x357a3c); gift(3.15, 0, 3.35, 0.55, 0xc23b4e);
+    // Pool-edge bulbs (ladder gap kept clear) + snow on loungers/umbrellas.
+    for (let x = -7.6; x <= 7.7; x += 0.95) {
+      if (Math.abs(x) > 1.2) bulb(x, 0.16, 7.72, Math.round(x * 2));
+      bulb(x, 0.16, 15.28, Math.round(x * 2) + 3);
+    }
+    for (let z = 8.6; z <= 14.6; z += 0.95) { bulb(-8.28, 0.16, z, Math.round(z * 2)); bulb(8.28, 0.16, z, Math.round(z * 2) + 2); }
+    for (const [x, z] of [[-10.5, 5.6], [-10.5, 16.6], [10.5, 5.6], [10.5, 16.6]]) snow(x, 0.36, z, 0.8, 1.9, 0.08);
+    snow(-10.5, 2.78, 8.2, 1.6, 1.6, 0.09); snow(10.5, 2.78, 14.6, 1.6, 1.6, 0.09);
+    // Indoor living-room tree, stockings, garland, cushions, gifts.
+    xmasTree(-3.05, -10.85, 2.9, 0, true);
+    gift(-2.25, 0, -10.5, 0.45, 0xc23b4e); gift(-3.7, 0, -10.15, 0.38, 0xd9a83c);
+    garland(-2.6, 3.35, -11.55, 0, 3.35, -11.55, 10, 0.22); garland(0, 3.35, -11.55, 2.6, 3.35, -11.55, 10, 0.22);
+    for (let i = 0; i < 3; i++) {
+      const x = -0.85 + i * 0.85;
+      B.box(x, 0.52, -10.92, 0.34, 0.66, 0.1, L.paint([0xc23b4e, 0x357a3c, 0xd9a83c][i]));
+      B.box(x, 1.14, -10.92, 0.38, 0.15, 0.12, L.paint(0xf4f7fa));
+      B.box(x + 0.16, 0.52, -10.92, 0.28, 0.22, 0.1, L.paint([0xc23b4e, 0x357a3c, 0xd9a83c][i]));
+    }
+    for (const [x, tint] of [[-1.25, 0xc23b4e], [0, 0x357a3c], [1.25, 0xd9a83c]])
+      B.box(x, 0.82, -5.15, 0.62, 0.5, 0.24, L.paint(tint), { rx: -0.25 });
+    gift(0.75, 0.46, -7.45, 0.34, 0xc23b4e, false);
+    for (let i = 0; i < 4; i++) {
+      B.box(2.35 + i * 0.28, 0.8, -9.9, 0.13, 0.3 + (i % 2) * 0.14, 0.13, L.paint(0xf2ead8));
+      bulb(2.35 + i * 0.28, 1.18 + (i % 2) * 0.14, -9.9, i, 0.1);
+    }
+    bake('xmas-living-tree', -3.05, 2.0, -10.6, 2.4, 9, [0, -1, 0]);
+    // Santa hats on the pet beds + tiny gifts by the bowls.
+    for (const x of [-1.7, 1.7, 3.0]) {
+      B.box(x, 0.34, 1.25, 0.52, 0.12, 0.52, L.paint(0xf4f7fa));
+      B.box(x, 0.46, 1.25, 0.42, 0.34, 0.42, L.paint(0xc23b4e));
+      B.box(x + 0.24, 0.78, 1.25, 0.2, 0.2, 0.2, L.paint(0xffffff));
+    }
+    gift(3.65, 0, 0.55, 0.36, 0xc23b4e);
+    // Study mini tree on desk, gym wreath + garland, loft tree/stockings.
+    xmasTree(-9.15, -11.15, 1.15, 0.83, false);
+    wreath(7.6, 2.15, -11.68, 0.5);
+    garland(5.2, 3.35, -11.7, 7.6, 3.35, -11.7, 9, 0.2); garland(7.6, 3.35, -11.7, 10.0, 3.35, -11.7, 9, 0.2);
+    xmasTree(-9.85, -5.9, 2.0, LOFT.y, false);
+    gift(-8.95, LOFT.y, -5.7, 0.42, 0xc23b4e, false);
+    garland(-10.6, LOFT.y + 0.98, -5.08, -7.5, LOFT.y + 0.98, -5.08, 10, 0.18);
+    garland(-7.5, LOFT.y + 0.98, -5.08, -4.4, LOFT.y + 0.98, -5.08, 10, 0.18);
+    for (let i = 0; i < 3; i++) {
+      const x = -8.6 + i * 0.8;
+      B.box(x, LOFT.y + 0.28, -5.02, 0.32, 0.6, 0.1, L.paint([0xc23b4e, 0x357a3c, 0xd9a83c][i]));
+      B.box(x, LOFT.y + 0.86, -5.02, 0.36, 0.14, 0.12, L.paint(0xf4f7fa));
+    }
+    bake('xmas-loft-tree', -9.85, LOFT.y + 1.6, -6.0, 2.0, 8, [0, -1, 0]);
+    // Sleigh + reindeer + Santa on the villa ridge.
+    {
+      const y = 10.55, z = -5;
+      for (const rx of [-2.2, 0.6]) {
+        B.box(rx, y + 0.55, z, 1.5, 0.62, 0.55, L.paint(0x8a5a3a)); // body
+        B.box(rx + 0.85, y + 1.05, z, 0.5, 0.55, 0.42, L.paint(0x9a6a44)); // head
+        B.box(rx + 1.14, y + 1.12, z, 0.14, 0.16, 0.18, L.light(0xff3b30, 1.8)); // red nose
+        for (const dz of [-0.2, 0.2]) {
+          B.box(rx + 0.72, y + 1.6, z + dz, 0.09, 0.65, 0.09, L.walnut, { rz: -0.35 });
+          B.box(rx + 0.55, y + 1.95, z + dz, 0.09, 0.45, 0.09, L.walnut, { rz: 0.5 });
+          for (const dx of [-0.55, 0.55]) B.box(rx + dx, y, z + dz, 0.13, 0.58, 0.13, L.paint(0x7a4e30));
+        }
+        B.box(rx - 0.1, y + 1.17, z, 0.55, 0.16, 0.6, L.paint(0xc23b4e)); // saddle blanket
+        for (let i = 0; i < 5; i++) bulb(rx - 0.6 + i * 0.3, y + 1.28, z + 0.32, i);
+      }
+      B.box(-4.6, y + 0.32, z, 1.9, 0.55, 1.05, L.paint(0xa8323a)); // sleigh body
+      B.box(-5.55, y + 0.75, z, 0.22, 0.85, 1.05, L.paint(0xc23b4e)); // back
+      for (const dz of [-0.48, 0.48]) {
+        B.box(-4.6, y + 0.02, z + dz, 2.5, 0.1, 0.12, L.paint(0xd9a83c)); // runners
+        B.box(-3.32, y + 0.16, z + dz, 0.5, 0.1, 0.12, L.paint(0xd9a83c), { rz: 0.55 });
+      }
+      gift(-5.15, y + 0.6, z - 0.25, 0.5, 0x357a3c, false); gift(-5.1, y + 0.6, z + 0.3, 0.42, 0xd9a83c, false);
+      B.box(-4.25, y + 0.62, z, 0.55, 0.72, 0.55, L.paint(0xc23b4e)); // Santa body
+      B.box(-4.25, y + 1.34, z, 0.46, 0.46, 0.46, L.paint(0xf0c8a0)); // head
+      B.box(-4.05, y + 1.18, z, 0.24, 0.42, 0.4, L.paint(0xffffff)); // beard
+      B.box(-4.25, y + 1.8, z, 0.56, 0.14, 0.56, L.paint(0xf4f7fa));
+      B.box(-4.32, y + 1.94, z, 0.44, 0.42, 0.44, L.paint(0xc23b4e));
+      B.box(-4.62, y + 2.3, z, 0.22, 0.22, 0.22, L.paint(0xffffff));
+      bake('xmas-sleigh', -3.2, y + 1.6, z + 1.2, 2.2, 11, [0, -1, 0.4]);
+    }
+    // Garage / court / coffee / mailbox / portal / trailhead.
+    garland(-26.2, 3.95, 0.75, -22, 3.95, 0.75, 12, 0.3); garland(-22, 3.95, 0.75, -17.8, 3.95, 0.75, 12, 0.3);
+    wreath(-22, 2.35, 0.85, 0.55);
+    snow(-22, 4.12, -5, 7.5, 9.5, 0.1);
+    xmasTree(-16.9, 2.8, 3.4);
+    garland(29.2, 3.85, -3.4, 29.2, 3.85, 0.4, 10, 0.24);
+    wreath(28.68, 2.55, -1.5, 0.42, 'x');
+    for (let i = 0; i < 10; i++) bulb(29.2, 0.4 + i * 0.36, -1.28, i);
+    snow(24, 0.04, -1.5, 9, 2.2, 0.06); snow(24, 0.04, 3.8, 7, 1.6, 0.06);
+    garland(-26.4, 3.28, 8.65, -22.6, 3.28, 8.65, 12, 0.3); garland(-22.6, 3.28, 8.65, -18.8, 3.28, 8.65, 12, 0.3);
+    garland(-26.4, 3.28, 16.35, -22.6, 3.28, 16.35, 12, 0.3); garland(-22.6, 3.28, 16.35, -18.8, 3.28, 16.35, 12, 0.3);
+    wreath(-24.8, 1.75, 9.55, 0.45);
+    xmasTree(-17.6, 17.6, 3.2);
+    snow(-22.6, 3.22, 12.5, 7.6, 7.6, 0.08);
+    for (const [x, z] of [[MAILBOX.x, MAILBOX.z], [PORTAL.x, PORTAL.z]]) {
+      wreath(x, 1.55, z + 0.62, 0.4);
+      for (let i = 0; i < 8; i++) bulb(x - 0.8 + i * 0.23, 2.28 - Math.sin(i / 7 * Math.PI) * 0.22, z + 0.55, i);
+      gift(x + 1.05, 0, z + 0.75, 0.5, 0xc23b4e); gift(x - 1.05, 0, z + 0.7, 0.42, 0x357a3c);
+    }
+    wreath(4.6, 1.15, -19.28, 0.36);
+    xmasTree(6.8, -17.8, 3.6); xmasTree(-6.9, -17.6, 3.0);
+    for (const [x, z] of [[-3.4, -14.6], [3.4, -14.6], [-6, -16.5], [6, -16.5]])
+      for (let i = 0; i < 5; i++) bulb(x + 0.24, 0.35 + i * 0.32, z, i + Math.round(x));
+    bake('xmas-trail', 2, 2.2, -17.5, 2.0, 10, [0, -1, 0]);
+    bake('xmas-coffee', -22.5, 3.0, 12.5, 2.2, 10, [0, -1, 0]);
+    bake('xmas-garage', -22, 3.6, 1.2, 2.0, 10, [0, -1, 0.3]);
+  }
 
   return { batches, obstacles, lights, lighting, hotspots, planes, surfaces };
 }

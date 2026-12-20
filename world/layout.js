@@ -27,6 +27,9 @@ export const STAIRS = { x0: -6.5, x1: -4.2, z0: -5, z1: 1 };
 // (world/mountain.js: peak 23 m at (2, -48), trailhead behind the
 // villa), garage west, court east, coffee bar south-west, pool south.
 export const MOUNTAIN = { x: 2, z: -48, r: 26, h: 23, trailhead: { x: 2, z: -20.6 } };
+// Stone lookout tower at the mountain foot, east of the trailhead
+// (world/tower.js; a site with its own two floors, like the mountain).
+export const TOWER = { x0: 11, x1: 19, z0: -24, z1: -15, groundY: 0.08, upperY: 3.35 };
 export const GARAGE = { x0: -26, x1: -18, z0: -10, z1: 0 };
 export const COURT = { x0: 18, x1: 30, z0: -8, z1: 5 };
 export const COFFEE = { x0: -27, x1: -18, z0: 8, z1: 17 };
@@ -74,6 +77,8 @@ export const STATIONS = [
   // Click the mountain (or its stairs) to climb to the summit. No card.
   { id: 'mountain', name: '后山', en: 'Mountain', icon: 'mountain', at: [2, -19.2], look: [2, -48], page: false,
     show: [[2, 36, 14], [2, 12, -48]], showPortrait: [[2, 56, 36], [2, 13, -50]] },
+  // Stone lookout tower by the trailhead; stand on the path, look up at it.
+  { id: 'tower', name: '石塔瞭望台', en: 'Lookout tower', icon: 'eye', at: [15, -12.7], look: [15, -19.5], page: false },
   { id: 'garage', name: '车库', en: 'Garage', icon: 'gear', at: [-16.2, -5], look: [-23, -5], page: false },
   { id: 'court', name: '球场', en: 'Court', icon: 'court', at: [16.2, -1.5], look: [25, -1.5], page: false },
   { id: 'coffee', name: '咖啡吧', en: 'Coffee bar', icon: 'coffee', at: [-16.2, 12.5], look: [-23, 12.5], page: false },

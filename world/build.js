@@ -4,6 +4,7 @@ import { buildForest, buildTufts } from '@engine/world/landscape.js';
 import { defineHouseBlocks, surfaceAt, buildShell } from './house.js';
 import { furnish } from './furnish.js';
 import { buildMountain } from './mountain.js';
+import { buildTower } from './tower.js';
 import { ISLAND, FOREST } from './layout.js';
 
 export function build({ grid, layer, materials, stage }) {
@@ -16,6 +17,10 @@ export function build({ grid, layer, materials, stage }) {
   // with its own stairs, route and summit (world/mountain.js).
   const mountain = buildMountain(layer, materials);
   stage.scene.add(mountain.group);
+  // The stone lookout tower at the mountain foot (world/tower.js):
+  // its own two walkable floors, offered as a site like the mountain.
+  const tower = buildTower(layer, materials);
+  stage.scene.add(tower.group);
   // Flowers and tall grass along the lawn edges and path, kept off
   // the terrace, pool deck and spawn axis.
   if (materials) {
@@ -32,12 +37,12 @@ export function build({ grid, layer, materials, stage }) {
   }
   return {
     batches: furn.batches, planes: furn.planes,
-    obstacles: furn.obstacles,
+    obstacles: [...furn.obstacles, ...tower.obstacles],
     lights: furn.lights,
-    bakes: furn.lighting,
-    hotspots: furn.hotspots,
+    bakes: [...furn.lighting, ...tower.lighting],
+    hotspots: [...furn.hotspots, tower.hotspot],
     surfaces: furn.surfaces, forest,
-    sites: [mountain],
-    named: { mountain },
+    sites: [mountain, tower.site],
+    named: { mountain, tower: tower.site },
   };
 }
